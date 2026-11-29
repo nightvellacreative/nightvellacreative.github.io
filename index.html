@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nightvella Creative</title>
+  <meta name="description" content="Nightvella Creative is an independent creative technology studio run by Christopher Shawn Schwingdorf Jr.">
+  <style>
+:root {
+  --bg: #07080c;
+  --bg-2: #0c0e14;
+  --text: #eceae4;
+  --muted: #9b9a94;
+  --line: rgba(236, 234, 228, 0.12);
+  --accent: #8ae0d4;
+  --accent-dim: rgba(138, 224, 212, 0.14);
+  --fill: #e6c27a;
+  --card: rgba(255, 255, 255, 0.03);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Avenir, "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+  letter-spacing: 0.01em;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(900px 480px at 8% -10%, rgba(184, 160, 255, 0.14), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(138, 224, 212, 0.10), transparent 55%),
+    linear-gradient(180deg, transparent 0%, rgba(7, 8, 12, 0.2) 100%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(236, 234, 228, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236, 234, 228, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), transparent 70%);
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 36px 0 80px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, var(--accent-dim), rgba(184, 160, 255, 0.16));
+  border: 1px solid rgba(138, 224, 212, 0.35);
+  box-shadow: 0 0 24px rgba(138, 224, 212, 0.12);
+}
+.mark svg { display: block; }
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.wordmark strong {
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+.wordmark span {
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
+main { padding-top: 56px; }
+.kicker {
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 22px;
+}
+h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 2.2rem 0 0.7rem;
+}
+p, li { color: #d5d3cc; }
+p + p, ul + p, p + ul { margin-top: 0.95rem; }
+.lede { font-size: 1.12rem; color: var(--text); max-width: 42rem; }
+ul { padding-left: 1.15rem; }
+li { margin: 0.35rem 0; }
+.meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.4rem;
+}
+.card {
+  margin-top: 48px;
+  padding: 28px 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+.card h2 { margin-top: 0; }
+.row {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.row dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.row dd { font-size: 1.05rem; }
+.note {
+  margin-top: 28px;
+  padding: 14px 16px;
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+  font-size: 0.92rem;
+  background: var(--accent-dim);
+}
+#data-deletion {
+  scroll-margin-top: 24px;
+  margin-top: 3rem;
+  padding: 28px 26px;
+  border: 1px solid rgba(138, 224, 212, 0.28);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(138, 224, 212, 0.07), var(--card));
+}
+footer {
+  margin-top: 72px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+footer a { color: var(--muted); }
+footer a:hover { color: var(--accent); }
+@media (max-width: 560px) {
+  .wrap { width: min(100% - 32px, 760px); padding-top: 24px; }
+  header { flex-direction: column; align-items: flex-start; }
+}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="mark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+  <circle cx="8.2" cy="10" r="5.1" fill="none" stroke="#8ae0d4" stroke-width="1.4"/>
+  <circle cx="12.2" cy="10" r="5.1" fill="none" stroke="#c9b6ff" stroke-width="1.4"/>
+</svg></span>
+        <span class="wordmark"><strong>Nightvella</strong><span>Creative</span></span>
+      </a>
+      <nav>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="privacy.html" >Privacy</a>
+        <a href="privacy.html#data-deletion">Data deletion</a>
+      </nav>
+    </header>
+    <main>
+      <p class="kicker">Creative technology studio</p>
+      <h1>Nightvella Creative</h1>
+      <p class="lede">Nightvella Creative is an independent creative technology studio run by Christopher Shawn Schwingdorf Jr.</p>
+      <p>We design and build mobile apps, websites, AI experiences, and digital products. The studio also runs Christopher Norman’s Photography, a photography practice whose work is shared on Facebook and Instagram.</p>
+
+      <section class="card" id="contact">
+        <h2>Contact</h2>
+        <dl class="row">
+          <dt>Email</dt>
+          <dd>nightvellacreative@gmail.com</dd>
+          <dt>Location</dt>
+          <dd>Elizabethtown, KY</dd>
+        </dl>
+      </section>
+    </main>
+    <footer>
+      <span>Nightvella Creative</span>
+      <span><a href="privacy.html">Privacy Policy</a></span>
+    </footer>
+  </div>
+</body>
+</html>
